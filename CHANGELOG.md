@@ -2,6 +2,10 @@
 
 Die aktuelle Versionsnummer steht in der Datei `VERSION` (und unten in der App sowie unter Einstellungen → System).
 
+## 1.20.1
+- **Sicherheit: PHPMailer auf 7.5.0 aktualisiert** (vorher 6.x). Am 4. Dezember 2026 wurden mehrere Sicherheitslücken in PHPMailer veröffentlicht (u. a. Header-Injektion über einzelne Eigenschaften, Adressmanipulation bei IDN/SMTPUTF8, Lesen von Daten nach STARTTLS); behoben sind sie erst ab 7.4.0. Die Anforderung in `composer.json` ist deshalb `^7.4.1`. metaRechnung selbst setzt die betroffenen Eigenschaften nicht aus Benutzereingaben, ein Update ist trotzdem empfohlen. Der Mailversand (SMTP und `mail()`, Anhänge, Umlaute) wurde mit dem neuen Paket geprüft. Das Update-Paket enthält das neue `vendor/`: den alten Ordner `vendor/` vorher löschen. Das Docker-Image bringt die neue Version mit.
+- Die Prüfung in GitHub Actions (CI) war rot, weil Composer die alten PHPMailer-Versionen seitdem sperrt; auch das ist damit behoben. Keine Datenbankänderung.
+
 ## 1.20.0
 - **Docker-Image:** metaRechnung gibt es jetzt als schlankes Image (`ghcr.io/metapixel/metarechnung`, linux/amd64 und arm64; PHP 8.3, nginx und PHP-FPM, läuft ohne Root-Rechte). Dazu gehören eine `docker-compose.yml` (App, MariaDB und ein Cron-Container für wiederkehrende Rechnungen) und eine `.env.example`. Die Erst-Einrichtung geschieht beim ersten Start aus den Werten der `.env`; die Konfiguration (`config.php`) und alle Dateien (PDFs, Logo, Briefpapier, Schriften) liegen im Volume `/data`, Einstellungen bleiben in der App änderbar. Anleitung: `INSTALLATION.md`, Abschnitt „Docker“. Die Webspace-Installation ändert sich nicht.
 - Neue Umgebungsvariable `METARECHNUNG_CONFIG` (Pfad der `config.php`) und `TRUSTED_PROXIES` (Liste von IPs/Netzen, z. B. `172.16.0.0/12`): Steht die direkte Gegenstelle in dieser Liste, nutzen Login-/Cron-Sperren die Client-IP aus `X-Forwarded-For` (von rechts gelesen, Fälschungen am Anfang der Kette zählen nicht). Ohne Eintrag gilt wie bisher nur `REMOTE_ADDR`.
