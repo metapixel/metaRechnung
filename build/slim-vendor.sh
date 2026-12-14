@@ -17,3 +17,5 @@ rm -f "$Z"/src/schema/FACTUR-X_{BASIC,BASIC-WL,EXTENDED,MINIMUM}*.xsd
 for v in $(seq 15 40); do rm -f vendor/mpdf/qrcode/data/modele$v.dat vendor/mpdf/qrcode/data/qrv${v}_*.dat; done
 # Übersetzungen des Symfony-Validators (die App nutzt ihn nicht direkt)
 rm -rf vendor/symfony/validator/Resources/translations
+# smalot/pdfparser (FPDI-Abhängigkeit): Beispiel-PDFs (~37 MB) und Entwicklerwerkzeuge werden nicht gebraucht
+rm -rf vendor/smalot/pdfparser/samples vendor/smalot/pdfparser/dev-tools
